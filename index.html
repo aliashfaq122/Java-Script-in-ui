@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facebook Login Page</title>
+    <link rel="stylesheet" href="Styles/login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <div class="container">
+
+        <div class="leftBox">
+            <img src="images/facebook.svg" alt="facebook logo" width="200px">
+            <p>Facebook helps you connect and share with the people in your life.</p>
+        </div>
+
+
+        <div class="rightBox" >
+            <div class="inputEmail">
+                <input id="loginEmail" type="email" required placeholder="Enter Your Email here...">
+            </div>
+            <div class="inputPassword" >
+                <input id="loginPass" type="password" required placeholder="Enter Your Password here...">
+                <i class="fa-solid fa-eye"></i>
+            </div>
+
+            <div class="loginBtn">
+                
+                    <button onclick="loginHandler()">Log in</button>
+                
+            </div>
+
+            <a href="">
+                <p class="forgotpass">Forgotten password?</p>
+            </a>
+
+            <hr>
+
+            <div class="registerBtn">
+                <a href="Pages/signup.html">
+                    <button>Create new account</button>
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="last-text">
+        <b><a href="#">Create a Page</a></b> for a celebrity, brand or business.
+
+    </div>
+
+    <script src="JavaScript/signup.js"></script>
+</body>
+
+</html>
