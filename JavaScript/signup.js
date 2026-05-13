@@ -1,34 +1,97 @@
-let username = document.getElementById("name")
-let userEmail = document.getElementById("email")
-let userPass = document.getElementById("password")
-let userNum = document.getElementById("number")
+let firstName = document.getElementById("firstName")
+let lastName = document.getElementById("lastName")
+let email = document.getElementById("email")
+let password = document.getElementById("password")
+let date = document.getElementById("date")
+let month = document.getElementById("month")
+let year = document.getElementById("year")
+let gender = document.getElementsByName("gender")
 
+let allUsers = []
+let user = {}
 
-function submitHandler(){
+let emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
 
-    if(!username.value || !userEmail.value || !userPass.value || !userNum.value) {
-        return alert("all fields are required, Please re-enter all information again")
-    }else {
-        return alert("Signup Sucessfull, please enter your credentials at login page")
+function submitHandler(e) {
+
+    user.firstName = firstName.value
+    user.lastName = lastName.value
+    user.dob = date.value + "-" + month.value + "-" + year.value
+    user.email = email.value
+    user.password = password.value
+
+    for (let i = 0; i < gender.length; i++) {
+        if (gender[i].checked) {
+            user.gender = gender[i].value
+        }
     }
 
-}
-let loginEmail = document.getElementById("loginEmail")
-let loginPass = document.getElementById("loginPass")
-
-let userCorrEmail = "Ali122"
-let userCorrPass = "Ali122"
-
-function loginHandler() {
     if (
-        loginEmail.value.trim() === userCorrEmail &&
-        loginPass.value.trim() === userCorrPass
+        !user.firstName.trim() ||
+        !user.lastName.trim() ||
+        !user.email.trim() ||
+        !user.password.trim() ||
+        !user.dob.trim() ||
+        !user.gender
     ) {
-        alert("Login Successful")
-        window.location.href = "Pages/index.html"
-    } else {
-        alert("Please enter correct information")
+        return sweetAlert(
+            "error",
+            "Oops",
+            "All fields are required"
+        )
     }
-}
 
-console.log(userCorrEmail + " " + userCorrPass);
+    if (user.password.length < 8) {
+        return sweetAlert(
+            "error",
+            "Oops",
+            "Password must be at least 8 characters"
+        )
+    }
+
+    if (!emailRegex.test(user.email)) {
+        return sweetAlert(
+            "error",
+            "Error",
+            "Please enter a correct email"
+        )
+    } else {
+        allUsers.push(user)
+        lastAlert()
+        setTimeout(() => {
+
+             window.location.href = "../index.html"
+         }, 2000)
+       
+      }
+    
+
+    }
+
+
+    function sweetAlert(icon, title, text) {
+        return Swal.fire({
+            icon,
+            title,
+            text,
+        })
+    }
+
+    function lastAlert(params) {
+
+
+        let timerInterval;
+        Swal.fire({
+            icon: "success",
+            title: "Sign-Up Sucessfully!",
+            timer: 2000,
+            timerProgressBar: true,
+            didOpen: () => {
+                Swal.showLoading();
+                const timer = Swal.getPopup().querySelector("b");
+            },
+            willClose: () => {
+                clearInterval(timerInterval);
+            }
+        });
+    }

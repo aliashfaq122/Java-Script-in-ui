@@ -21,14 +21,14 @@
         <hr>
         <form>
             <div class="nameInputs">
-                <input type="text" placeholder="First name" id="name">
-                <input type="text" placeholder="Surname" id="name">
+                <input type="text" placeholder="First name" id="firstName">
+                <input type="text" placeholder="Surname" id="lastName">
             </div>
 
             <p class="para gray">Date of birth <span>?</span></p>
 
             <div class="dob">
-                <select class="day">
+                <select class="day" id="date">
                     <option>1</option>
                     <option>2</option>
                     <option>3</option>
@@ -62,7 +62,7 @@
                     <option>31</option>
                 </select>
 
-                <select class="month">
+                <select class="month" id="month">
                     <option>Jan</option>
                     <option>Feb</option>
                     <option>Mar</option>
@@ -77,7 +77,7 @@
                     <option>Dec</option>
                 </select>
 
-                <select class="year">
+                <select class="year" id="year">
                     <option>2026</option>
                     <option>2025</option>
                     <option>2024</option>
@@ -206,34 +206,36 @@
             <p class="para gray">Gender <span>?</span></p>
 
             <div class="gender-box">
-                <label class="gender">
-                    Female<input type="radio" name="gender">
+                <label class="gender" id="gender">
+                    Female
+                    <input value="female" type="radio" name="gender">
                 </label>
                 <label class="gender">
-                    Male<input type="radio" name="gender">
+                    Male<input value="male" type="radio" name="gender">
                 </label>
                 <label class="gender">
-                    Other<input type="radio" name="gender">
+                    Other<input value="others" type="radio" name="gender">
                 </label>
             </div>
 
             <div class="inputFields">
-                <input type="text" placeholder="Mobile number or email address" id="number" >
-                <input type="password" placeholder="New password" id="password" >
+                <input type="text" placeholder="Mobile number or email address" id="email">
+                <input type="password" placeholder="New password" id="password">
             </div>
 
             <p class="bottom-text">People who use our service may have uploaded your contact information to Facebook
-                <span>Learn more.</span></p>
+                <span>Learn more.</span>
+            </p>
             <p class="bottom-text">By clicking Sign up, you agree to our <span>Terms</span>, <span>Privacy Policy</span>
                 and <span>Cookies Policy.</span> You may receive SMS notifications from us and can opt out at any time.
             </p>
 
-            <a href="/index.html" class="btn2" onclick="submitHandler()">Sign up</a>
+            <a class="btn2" onclick="submitHandler()">Sign up</a>
 
             <a href="/index.html" class="bottom-link">Already have an account?</a>
         </form>
     </div>
-
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="/JavaScript/signup.js"></script>
 </body>
 
